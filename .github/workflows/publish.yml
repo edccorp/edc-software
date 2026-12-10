@@ -14,7 +14,7 @@ on:
     # Hourly so a new product release appears in Blender within the hour.
     # Product repos can also trigger this instantly via repository_dispatch
     # (type: product-release) — see tools/notify-extensions.md.
-    - cron: "17 * * * *"
+    - cron: "17 9 * * *"
   workflow_dispatch:
     inputs:
       allow_drop:

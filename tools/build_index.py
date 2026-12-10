@@ -1043,6 +1043,9 @@ def render_hve_page(c, release, downloads):
         if prerelease and c.get("prerelease_note"):
             status += (f'<div class="notice"><strong>Test build.</strong> '
                        f'{html.escape(c["prerelease_note"])}</div>')
+        # The notes' section carries id="whats-new": HVE Studio's update window links
+        # there (hve-next scripts/sign_update_list.py, notes_url), since the GitHub
+        # release is in a private repository a customer cannot open.
         notes = render_notes(release.get("body") or "")
         whats_new = f'<h2>What’s new</h2>\n<div class="notes">{notes}</div>' if notes else ""
     else:
@@ -1103,7 +1106,7 @@ def render_hve_page(c, release, downloads):
 </div>
 <p class="sub">Only a tester's EDC Software key can download a test build. Lost it? <a href="{RECOVER_URL}">Have it emailed to you</a>.</p>
 </section>
-{f'<section class="panel">{whats_new.replace("<h2>What’s new</h2>", "<h2>In this test build</h2>", 1)}</section>' if whats_new else ''}"""
+{f'<section class="panel" id="whats-new">{whats_new.replace("<h2>What’s new</h2>", "<h2>In this test build</h2>", 1)}</section>' if whats_new else ''}"""
     else:
         download_section = f"""<section class="panel" id="download">
 <h2>Download</h2>
@@ -1114,7 +1117,7 @@ def render_hve_page(c, release, downloads):
 <p class="sub">Downloading needs your EDC Software key. Lost it? <a href="{RECOVER_URL}">Have it emailed to you</a>.</p>
 </section>
 
-{f'<section class="panel">{whats_new}</section>' if whats_new else ''}"""
+{f'<section class="panel" id="whats-new">{whats_new}</section>' if whats_new else ''}"""
     if (release and not testing) or not coming:
         hero_cta = ('<a class="btn" href="#download">Download</a>\n      '
                     + ('<a class="btn ghost" href="#updates">Get updates</a>' if signup

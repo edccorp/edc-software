@@ -109,6 +109,22 @@ def test_a_prerelease_is_badged_by_its_stage_and_says_it_is_a_test_build():
     assert f'<span class="badge">{content()["badge"]}</span>' in final
 
 
+def test_the_release_notes_carry_the_anchor_hve_studio_links_to():
+    # HVE Studio's update window opens https://hve.edccorp.com/#whats-new for a
+    # release's notes (hve-next scripts/sign_update_list.py, notes_url). The id
+    # sits on the notes' own section, for a test build ("In this test build")
+    # and a release ("What's new") alike, or the browser has nothing to scroll to.
+    pre = dict(RELEASE, tag_name="v2027.0.0-alpha.1", prerelease=True)
+    for rel in (pre, RELEASE):
+        page = build_index.render_hve_page(content(), rel, build_index.hve_downloads(rel))
+        assert page.count('id="whats-new"') == 1
+        notes = page[page.index('id="whats-new"'):]
+        assert "First release" in notes[:notes.index("</section>")]
+    pre_page = build_index.render_hve_page(content(), pre, build_index.hve_downloads(pre))
+    assert "<h2>In this test build</h2>" in pre_page
+    assert 'id="whats-new"' not in build_index.render_hve_page(content(), None, {})
+
+
 def test_page_text_is_escaped():
     c = dict(content(), tagline="<script>x</script>")
     assert "<script>x</script>" not in build_index.render_hve_page(c, None, {})
