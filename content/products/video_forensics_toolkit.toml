@@ -12,7 +12,7 @@ price = "$399"
 blender_min = "5.0"
 hero_image = "video-forensics-toolkit-hero.jpg"
 
-pitch = """The Video Forensics Toolkit™ analyses video evidence inside \
+pitch = """The Video Forensics Toolkit™ analyzes video evidence inside \
 Blender, in the footage's own terms. It answers the question every \
 measurement taken from video depends on first: when did each frame actually \
 happen? Much CCTV, DVR and phone footage is variable-rate, or pads a nominal \
@@ -29,9 +29,11 @@ features = [
     "Metadata, encoder signatures and SHA-256 hashing for chain of custody",
     "Timestamp OCR: reads a burned-in clock on every frame and reconciles it with the file's timestamps",
     "Integrity checks: interlacing, 3:2 telecine, resampling, macroblock grid offset after a crop, double compression",
-    "Multi-camera sync: several cameras on one common time grid, with a review edit",
+    "Multi-camera sync: several cameras on one common time grid, with a review edit, and timed image sequences over a chosen frame range",
     "Scene cuts and lighting changes, exposure timeline, active picture, smooth-region (redaction) map, excerpt matching, per-GOP bitrate",
-    "Speed from tracks by cross-ratio on the vehicle's own wheelbase, with the clip's lens taken out and real capture times",
+    "Speed from tracks five ways — tracks on the subject, a static reference, cross-ratio on the vehicle's own wheelbase, cross-ratio with three references, and an animated object placed by a camera match — with the clip's lens taken out and real capture times",
+    "Suggest Method: reads your tracks and recommends the speed method that suits how the vehicle moved",
+    "A Speed Over Time table for every measurement, and a Speed Log that keeps every reading made on the file, with its inputs, in the report",
     "Evidence and viewing exports, motion-vector, macroblock and optical-flow exhibit videos, a per-frame ledger, and a PDF/HTML forensic report",
 ]
 
@@ -69,11 +71,14 @@ the container claims."""
 title = "Measured, not assumed"
 body = """Speed From Tracks needs no scene survey. Its cross-ratio mode \
 measures a vehicle's travel from two features on the vehicle itself — the \
-wheelbase, at the tyre contacts — seen at two instants, so perspective \
+wheelbase, at the tire contacts — seen at two instants, so perspective \
 cancels out. The lens set on the clip is taken out of every marker first, \
 and the interval comes from the recovered timestamps, never from a frame \
 count times a rate. The result is reported with its frames, interval, \
-dimension and uncertainty, so the reading can be checked rather than believed.
+dimension and uncertainty, so the reading can be checked rather than believed. \
+Every reading is kept in the Speed Log with the inputs it was made from, so \
+a report shows how the work got to its answer — a first reading taken with \
+the lens left in, then corrected — not only the final number.
 
 Where an analysis cannot be trusted, it says so instead of producing a \
 number: a frame with no timestamp, a marker the tracker lost, or a vehicle \
@@ -92,7 +97,7 @@ nothing drawn on it.
 The computed renders — block analysis, block provenance, optical flow — work \
 on any codec because they are derived from the decoded pixels. They show \
 what any block encoder would decide from this picture, not the choices this \
-encoder made, and exhibits should be labelled accordingly."""
+encoder made, and exhibits should be labeled accordingly."""
 
 [[sections]]
 title = "Built for professionals"
