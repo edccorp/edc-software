@@ -23,18 +23,18 @@ headline number, then builds its integrity, synchronization, measurement and \
 exhibit tools on that footing."""
 
 features = [
-    "Real frame timing from the file's own timestamps: stated, typical and average rates, gaps and dropped pictures",
+    "Real frame timing from the file's own per-frame timestamps: stated, typical and average rates, gaps and dropped pictures",
     "Time Map: the true elapsed time between any two frames, with a warning when a frame is a repeated copy",
-    "Duplicate-frame detection, and export of the real pictures, each stamped with its own time, with a time map",
-    "Metadata, encoder signatures and SHA-256 hashing for chain of custody",
+    "Duplicate-frame detection, and export of only the real pictures, each stamped with its own time, with a time map",
+    "Multi-camera sync: several cameras on one common time grid, lined up in Blender, with a side-by-side review edit",
+    "Speed from tracks five ways, including cross-ratio on the vehicle's own wheelbase and a vehicle placed with CamMatch, with real capture times",
+    "Uses the lens set on the clip in Blender, from CamMatch's lens solve or a calibration, and takes it out before measuring",
+    "Timed image sequences: every real picture once, with its own time, ready for tracking and camera matching",
+    "Suggest Method, Speed Over Time tables, and a Speed Log that keeps every reading with its inputs for the report",
     "Timestamp OCR: reads a burned-in clock on every frame and reconciles it with the file's timestamps",
-    "Integrity checks: interlacing, 3:2 telecine, resampling, macroblock grid offset after a crop, double compression",
-    "Multi-camera sync: several cameras on one common time grid, with a review edit, and timed image sequences over a chosen frame range",
-    "Scene cuts and lighting changes, exposure timeline, active picture, smooth-region (redaction) map, excerpt matching, per-GOP bitrate",
-    "Speed from tracks five ways — tracks on the subject, a static reference, cross-ratio on the vehicle's own wheelbase, cross-ratio with three references, and an animated object placed by a camera match — with the clip's lens taken out and real capture times",
-    "Suggest Method: reads your tracks and recommends the speed method that suits how the vehicle moved",
-    "A Speed Over Time table for every measurement, and a Speed Log that keeps every reading made on the file, with its inputs, in the report",
-    "Evidence and viewing exports, motion-vector, macroblock and optical-flow exhibit videos, a per-frame ledger, and a PDF/HTML forensic report",
+    "Metadata, encoder signatures and SHA-256 hashing for chain of custody",
+    "Integrity and content checks: interlacing, telecine, resampling, cropping, double compression, scene cuts, re-encoded sections, excerpt matching",
+    "Evidence and viewing exports, motion-vector and optical-flow exhibit videos, a per-frame ledger, and a PDF/HTML forensic report",
 ]
 
 includes = [
@@ -53,51 +53,71 @@ requirements = [
 ]
 
 [[sections]]
-title = "Why the timing comes first"
-body = """Any speed or distance derived from video assumes you know how much \
-real time passed between the frames you measured across. Variable-rate \
-footage and duplicate padding both break that assumption without announcing \
-it, and a constant-frame-rate calculation on either is wrong by however much \
-the real cadence differs — silently, and in a direction nobody can guess \
-after the fact.
+title = "The real time between frames"
+body = """Any speed or distance taken from video assumes you know how much real \
+time passed between the frames you measured across. Much CCTV, DVR and phone \
+footage is variable-rate, and a calculation that trusts the stated frame \
+rate is wrong by however much the real cadence differs — with nothing to \
+show it.
 
-Analyze Frame Timing recovers the true rate from the stream's presentation \
-timestamps and reports whether the footage is constant-rate at all. The Time \
-Map then gives the real elapsed seconds between any two frames, so a \
-measurement taken later rests on what the recorder did rather than on what \
-the container claims."""
-
-[[sections]]
-title = "Measured, not assumed"
-body = """Speed From Tracks needs no scene survey. Its cross-ratio mode \
-measures a vehicle's travel from two features on the vehicle itself — the \
-wheelbase, at the tire contacts — seen at two instants, so perspective \
-cancels out. The lens set on the clip is taken out of every marker first, \
-and the interval comes from the recovered timestamps, never from a frame \
-count times a rate. The result is reported with its frames, interval, \
-dimension and uncertainty, so the reading can be checked rather than believed. \
-Every reading is kept in the Speed Log with the inputs it was made from, so \
-a report shows how the work got to its answer — a first reading taken with \
-the lens left in, then corrected — not only the final number.
-
-Where an analysis cannot be trusted, it says so instead of producing a \
-number: a frame with no timestamp, a marker the tracker lost, or a vehicle \
-too small in the frame to measure each stop the measurement rather than \
-substituting something plausible."""
+Analyze Frame Timing reads the time the recorder encoded with every frame, \
+and the Time Map gives the real elapsed seconds between any two frames. Make \
+Timed Sequence turns a variable-rate movie into an image sequence of every \
+real picture, once each, with its own time — so each Blender frame you track \
+or match on is a real moment."""
 
 [[sections]]
-title = "Stream evidence and computed analysis are kept apart"
-body = """Some exhibits show what the encoder actually stored — its motion \
-vectors, its block partitions — and those are only available where the codec \
-exports them: H.264 and the MPEG family do, while H.265/HEVC, VP9, AV1 and \
-intra-only codecs do not. Asked for one of those renders on footage that \
-carries no such data, the toolkit refuses rather than writing a video with \
-nothing drawn on it.
+title = "Repeated frames and real pictures"
+body = """A DVR that captured 15 pictures a second but exports at 30 stores most \
+pictures twice. Count frames and every step seems to take half the time it \
+did; end a measurement on a copy and the interval is too long by a frame. \
+Either way the speed is wrong, and the footage looks normal.
 
-The computed renders — block analysis, block provenance, optical flow — work \
-on any codec because they are derived from the decoded pixels. They show \
-what any block encoder would decide from this picture, not the choices this \
-encoder made, and exhibits should be labeled accordingly."""
+Duplicate Frames finds the copies — measured from the picture itself, with \
+the cut taken from the clip rather than a fixed number — and the Time Map \
+names any frame that only repeats an earlier picture. Export Unique Frames \
+with Times writes each real picture once, stamped with its own capture time, \
+with a time map CSV, so tracking, camera matching and exhibits work on what \
+the camera actually saw."""
+
+[[sections]]
+title = "Several cameras, one timeline"
+body = """Pick the same event in each camera — or let Timestamp OCR line them up \
+by their burned-in clocks — and Multi-Camera Sync places every camera on one \
+common time grid. Each picture lands at its own capture time, whatever rate \
+its camera recorded at, and the cameras load into Blender already lined up: \
+every timeline frame is the same instant in every view. A review edit puts \
+them side by side, and the report states how closely each camera's pictures \
+sit to their real times."""
+
+[[sections]]
+title = "Speed from video"
+body = """Speed From Tracks measures how fast a vehicle was moving, five ways: \
+tracks on the vehicle, a static reference, cross-ratio on the vehicle's own \
+wheelbase (no scene survey needed), cross-ratio with three references, or a \
+vehicle model placed on the footage with a camera match. Suggest Method reads \
+your tracks and recommends the one that suits how the vehicle moved.
+
+Every interval comes from the recovered timestamps, never from a frame count \
+times a rate. Each result gives its frames, interval, dimension and \
+uncertainty, a Speed Over Time table shows every step behind the average, and \
+the Speed Log keeps every reading with the inputs it was made from — so a \
+report shows how the work reached its answer, not only the final number. \
+Where a measurement cannot be trusted — a frame with no timestamp, a lost \
+marker, a vehicle too small to measure — it stops and says why."""
+
+[[sections]]
+title = "Works with CamMatch and Blender's camera tools"
+body = """The toolkit works on Blender's own movie clips and tracks, and uses the \
+lens set on the clip (Track ▸ Camera ▸ Lens, Polynomial or Brown) — from \
+a CamMatch™ lens solve or a checkerboard calibration — taking the distortion \
+out of every marker before measuring. The report records which lens was used.
+
+Line a vehicle model up with CamMatch on each frame, and the Animated Object \
+mode turns its positions into speed, timed from the Time Map, with CamMatch's \
+point uncertainty carried through as the ±. Timed image sequences and the \
+common grid give CamMatch frames that are each one real picture at a known \
+time, from one camera or several."""
 
 [[sections]]
 title = "Built for professionals"
