@@ -42,7 +42,14 @@ HVE_FEATURES = (
     "hve", "edcrash", "edsmac", "edsmac4", "simon", "dymesh", "edsvs",
     "edvts", "edvsm", "edvds", "edhis", "edgen", "gatb", "singletrack",
     "damagestudio", "brakedesigner", "edcdb",
+    # EDC's own debugging views (Key Results' "vs. original HVE"), never
+    # sold: only the master account names it (hve-next app/ui/DebugAccess.h).
+    "hve_debug",
 )
+
+#: HVE features EDC grants by hand and never sells: a Stripe purchase that
+#: names one is refused (main._session_products), as an unknown id is.
+INTERNAL_HVE_FEATURES = ("hve_debug",)
 
 #: Days after issue when the application starts asking for a fresh
 #: license, and when an unrefreshed one stops covering a run.

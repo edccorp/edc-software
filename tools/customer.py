@@ -66,7 +66,10 @@ RESTRICTED_IDS = ("video_forensics_toolkit", "audio_forensics_toolkit",
 #: HVE_FEATURES in gateway/licensing.py.
 HVE_IDS = ("hve", "edcrash", "edsmac", "edsmac4", "simon", "dymesh", "edsvs",
            "edvts", "edvsm", "edvds", "edhis", "edgen", "gatb", "singletrack",
-           "damagestudio", "brakedesigner", "edcdb")
+           "damagestudio", "brakedesigner", "edcdb",
+           # EDC's debugging views in the app, never sold: "all" (the
+           # master account) carries it and nothing else should.
+           "hve_debug")
 
 GRANTABLE_IDS = PRODUCT_IDS + RESTRICTED_IDS + HVE_IDS
 

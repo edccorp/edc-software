@@ -564,7 +564,8 @@ def _session_products(session: dict) -> list[str]:
     if "*" in ids:
         return ["*"]
     unknown = [p for p in ids if p not in PRODUCT_IDS
-               and p not in licensing.HVE_FEATURES]
+               and (p not in licensing.HVE_FEATURES
+                    or p in licensing.INTERNAL_HVE_FEATURES)]
     if not ids or unknown:
         print(
             f"[gateway] ERROR: session {session.get('id')} has "

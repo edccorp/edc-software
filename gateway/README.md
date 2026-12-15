@@ -489,7 +489,11 @@ customer environment variables may have been read; no HVE build after
   - **A `"*"` grant never includes HVE.** It has to be named.
     `"*"` means the four published Blender add-ons. Only the master account
     has everything: `tools/customer.py set-products "<master>" --products all`
-    gives it every add-on, every internal tool and every HVE feature.
+    gives it every add-on, every internal tool and every HVE feature,
+    including `hve_debug` -- EDC's debugging views in the app (Key Results'
+    "vs. original HVE"), which no purchase can grant. After `hve_debug` was
+    added (2026-12-15), re-run that command once so the master account's
+    stored list names it, then **Help > License > Refresh now** in the app.
 - **`license_type`:** `seat` (the default), one computer per seat, or `site`,
   any number of computers.
 - **`seats`:** defaults to 1. Anything that is not a positive whole number

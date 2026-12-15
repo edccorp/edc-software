@@ -500,6 +500,8 @@ def test_all_is_everything_and_star_is_not(cli):
     assert "*" in everything
     for pid in (*cli.RESTRICTED_IDS, *cli.HVE_IDS):
         assert pid in everything, pid
+    assert "hve_debug" in everything   # the master account's debugging views
+    assert "hve_debug" not in (cli.parse_products("*,hve,simon") or [])
     # "*" alone stays the published four: the ordinary customer's shape,
     # which must not quietly include HVE or the internal tools.
     assert cli.parse_products("*") is None

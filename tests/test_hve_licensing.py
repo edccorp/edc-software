@@ -491,3 +491,20 @@ def test_enter_in_the_secret_box_shows_the_computers_not_an_error(gw):
     assert "LAB-1" in r.text and "choose the activation request" in r.text
     assert "not an HVE activation request" not in r.text
     assert gw.state["writes"] == 1          # the online activation only
+
+
+def test_hve_debug_is_never_a_purchase_product(gw):
+    """EDC's debugging views are granted by hand to the master account only:
+    a Payment Link naming them must fail like an unknown id, not grant them."""
+    from fastapi import HTTPException
+    session = {"id": "cs_test", "metadata": {"products": "hve,hve_debug"}}
+    with pytest.raises(HTTPException) as e:
+        gw.main._session_products(session)
+    assert e.value.status_code == 500
+
+
+def test_hve_debug_reaches_a_license_only_when_named():
+    features, _ = licensing.hve_entitlement({"hve": None, "simon": None})
+    assert "hve_debug" not in features
+    features, _ = licensing.hve_entitlement({"hve": None, "hve_debug": None})
+    assert features == ["hve", "hve_debug"]
